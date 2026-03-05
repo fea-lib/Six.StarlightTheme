@@ -2,6 +2,7 @@
 import userConfig from 'virtual:starlight-theme-six-config'
 import { getTranslation } from './NavBar.astro'
 import { getRelativeLocaleUrl } from 'astro:i18n'
+import DrawerEntry from './DrawerEntry.astro'
 
 const { siteTitleHref, sidebar } = Astro.locals.starlightRoute
 ---
@@ -36,25 +37,7 @@ const { siteTitleHref, sidebar } = Astro.locals.starlightRoute
       </div>
 
       <div class="links-docs">
-        {
-          sidebar.map(
-            (entry) =>
-              entry.type !== 'link' && (
-                <div class="container-sidebar-entry">
-                  <h4 class="entry-title">{entry.label}</h4>
-
-                  {entry.entries.map(
-                    (link) =>
-                      link.type === 'link' && (
-                        <a href={link.href} {...link.attrs}>
-                          {link.label}
-                        </a>
-                      ),
-                  )}
-                </div>
-              ),
-          )
-        }
+        {sidebar.map((entry) => <DrawerEntry entry={entry} />)}
       </div>
     </div>
   </div>

@@ -1,0 +1,25 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data'
+
+interface Props {
+  entry: StarlightRouteData['sidebar'][number]
+}
+
+const { entry } = Astro.props
+---
+
+{
+  entry.type === 'link' ? (
+    <a href={entry.href} aria-current={entry.isCurrent && 'page'} class="entry-link" {...entry.attrs}>
+      {entry.label}
+      {entry.badge && <span class="entry-badge">{entry.badge.text}</span>}
+    </a>
+  ) : (
+    <div class="container-sidebar-entry">
+      <h4 class="entry-title">{entry.label}</h4>
+      {entry.entries.map((child) => (
+        <Astro.self entry={child} />
+      ))}
+    </div>
+  )
+}
